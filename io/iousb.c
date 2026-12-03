@@ -1,3 +1,5 @@
+// Modified by deeptypeflow, December 2026: renamed project and output binary to a6barking.
+
 #include <io/iousb.h>
 #include <common/log.h>
 #include <common/common.h>
@@ -152,7 +154,7 @@ static void io_get_serial(io_client_t client, libusb_device_handle *handle)
         if (ret > 0) {
             load_devinfo(client, serial_str);
             client->hasSerialStr = true;
-            DEVMEOW("Found serial meow");
+            DEVMEOW("Found serial bark");
         }
     }
 }
@@ -218,7 +220,7 @@ try3:
 
     if (client->devinfo.srtg != NULL) {
         client->hasSerialStr = true;
-        DEVMEOW("Found serial meow!");
+        DEVMEOW("Found serial bark!");
     }
 }
 
@@ -255,8 +257,8 @@ void io_close(io_client_t client)
 void io_reset(io_client_t client, int flags)
 {
     if (flags & USB_REPLUG) {
-        printf("\x1b[32m Please disconnect and reconnect the lightning cable meow\n");
-        printf("\x1b[32m After that, press <meow> key >> ");
+        printf("\x1b[32m Please disconnect and reconnect the lightning cable bark\n");
+        printf("\x1b[32m After that, press <bark> key >> ");
         getchar();
         printf("\n");
         return;

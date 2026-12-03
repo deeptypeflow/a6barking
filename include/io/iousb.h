@@ -1,3 +1,5 @@
+// Modified by deeptypeflow, December 2026: renamed project and output binary to a6barking.
+
 #ifndef IOUSB_H
 #define IOUSB_H
 
@@ -9,7 +11,7 @@
 #include <unistd.h>
 
 /* IOReturn compatibility — maps macOS IOKit constants to libusb error codes
- * so that a6meow.c and common.c need minimal changes. */
+ * so that a6bark.c and common.c need minimal changes. */
 typedef int IOReturn;
 
 #define kIOReturnSuccess        LIBUSB_SUCCESS

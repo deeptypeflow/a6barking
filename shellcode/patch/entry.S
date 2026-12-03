@@ -24,6 +24,7 @@
  * SOFTWARE.
  *
  */
+// Modified by deeptypeflow, December 2026: renamed project and output binary to a6barking.
 
 .text
 
@@ -80,4 +81,4 @@ str r0, [r1]
 pop {pc}
 
 HAXX_STR:
-.asciz " FLAG:0000 PWND:[meowing]"
+.asciz " FLAG:0000 PWND:[andra1n]"

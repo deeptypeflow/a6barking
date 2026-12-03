@@ -1,6 +1,6 @@
 /*
  * a6meowing - a6meow.c
- *
+ * Modified by deeptypeflow - changed all meow to bark
  * Copyright (c) 2022 - 2023 kok3shidoll
  *
  */
@@ -46,11 +46,11 @@ static void preRetry(io_client_t client, unsigned int i)
     transfer_t result;
     MEOWSET(&blank, '\x0', EP0_MAX_PACKET_SZ);
 
-    DEVMEOW("MEOW %d", i);
+    DEVMEOW("BARK %d", i);
     usleep(10000);
     result = MEOW_SEND_CAT(client, blank, EP0_MAX_PACKET_SZ); // send blank data and redo the request.
     if(result.ret != kIOReturnSuccess)
-        DEVMEOW("MEOW %d retry send failed: %x", i, result.ret);
+        DEVMEOW("BARK %d retry send failed: %x", i, result.ret);
     usleep(10000);
 }
 
@@ -68,18 +68,18 @@ static int isTimeout(int res)
     return 0;
 }
 
-static int checkm8_a6meow(io_client_t *pclient)
+static int checkm8_a6bark(io_client_t *pclient)
 {
     transfer_t result;
     int i = 0;
     
-    MEOWWWW("Setting up the checkm8 meow");
+    MEOWWWW("Setting up the checkm8 bark");
     MEOWSET(&blank, '\0', DFU_MAX_TRANSFER_SZ);
     
     result = MEOW_CONTROL_TRANSFER_TIME(*pclient, 0x21, 1, 0x0000, 0x0000, blank, DFU_MAX_TRANSFER_SZ, 100);
     if(result.ret != kIOReturnSuccess)
     {
-        ERROR("Failed to send meow");
+        ERROR("Failed to send bark");
         return -1;
     }
     
@@ -132,13 +132,13 @@ static int checkm8_a6meow(io_client_t *pclient)
     
     usleep(500000);
     
-    MEOWWWW("Reconnecting meow");
+    MEOWWWW("Reconnecting bark");
     MEOW_RECONNECT(pclient, 10, DEVICE_DFU, USB_RESET|USB_REENUMERATE, false, 10000);
     if(!*pclient) {
-        ERROR("Failed to reconnect to meow");
+        ERROR("Failed to reconnect to bark");
         return -1;
     }
-    MEOWWWW("Found DFU meow device");
+    MEOWWWW("Found DFU bark device");
     
     usleep(100000);
     
@@ -173,13 +173,13 @@ static int checkm8_a6meow(io_client_t *pclient)
 
     usleep(1000000);
 
-    MEOWWWW("Reconnecting meow");
+    MEOWWWW("Reconnecting bark");
     MEOW_RECONNECT(pclient, 10, DEVICE_DFU, USB_RESET|USB_REENUMERATE, false, 10000);
     if(!*pclient) {
-        ERROR("Failed to reconnect to meow");
+        ERROR("Failed to reconnect to bark");
         return -1;
     }
-    MEOWWWW("Found DFU meow device");
+    MEOWWWW("Found DFU bark device");
 
     return 0;
 }
@@ -188,12 +188,12 @@ static int checkm8_a6meow(io_client_t *pclient)
 #define enable_demotion     (1 << 1)
 #define use_usb_0xA1_2_handler (1 << 2)
 
-int a6meowing(io_client_t *pclient, uint16_t flag)
+int a6barking(io_client_t *pclient, uint16_t flag)
 {
     uint16_t* gOffsets = (uint16_t*)(payload_bin + 0x300);
     gOffsets[0] = flag;
     
-    uint8_t* flagptr = MEOWMEOW(payload_bin, payload_bin_len, " FLAG:0000 PWND:[meowing]", sizeof(" FLAG:0000 PWND:[meowing]"));
+    uint8_t* flagptr = MEOWMEOW(payload_bin, payload_bin_len, " FLAG:0000 PWND:[andra1n]", sizeof(" FLAG:0000 PWND:[andra1n]"));
     if (flagptr) {
         flagptr += 6;
         char str[8];
@@ -202,5 +202,5 @@ int a6meowing(io_client_t *pclient, uint16_t flag)
         MEOWCPY(flagptr, str, 4);
     }
     
-    return checkm8_a6meow(pclient);
+    return checkm8_a6bark(pclient);
 }

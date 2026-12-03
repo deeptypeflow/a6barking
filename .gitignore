@@ -1,17 +1,26 @@
+# Modified by deeptypeflow, December 2026: added bark and a6barking ignore rules.
 meow
 MEOW
 .meow
 .MEOW
+bark
+BARK
+.bark
+.BARK
 .DS_Store
 .MEOW_Store
 .DS_MEOW
+.BARK_Store
+.DS_BARK
 a6meowing
+a6barking
 shellcode/jump/cat
 shellcode/jump/cut
 shellcode/jump/jump.bin
 shellcode/jump/jump.h
 shellcode/marge
 shellcode/meow
+shellcode/bark
 shellcode/payload.bin
 shellcode/patch/payload.bin
 shellcode/usb_0xA1_2/handler.bin

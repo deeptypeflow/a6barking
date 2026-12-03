@@ -4,6 +4,7 @@
  * Copyright (c) 2021 - 2023 kok3shidoll
  *
  */
+// Modified by deeptypeflow, December 2026: renamed project and output binary to a6barking.
 
 #include <io/iousb.h>
 #include <common/common.h>
@@ -83,7 +84,7 @@ transfer_t send_abort(io_client_t client)
 
 int enter_dfu_via_recovery(io_client_t client)
 {
-    MEOWWWW("Waiting for recovery meow device");
+    MEOWWWW("Waiting for recovery bark device");
     while(1) {
         if(client) {
             io_close(client);
@@ -93,11 +94,11 @@ int enter_dfu_via_recovery(io_client_t client)
         if(client) break;
     }
     if(!client) {
-        ERROR("Failed to find the device in Recovery meow");
+        ERROR("Failed to find the device in Recovery bark");
         return -1;
     }
     
-    MEOWWWW("Found recovery meow device");
+    MEOWWWW("Found recovery bark device");
     
     if(client->hasSerialStr == false) {
         read_serial_number(client);
@@ -122,7 +123,7 @@ int enter_dfu_via_recovery(io_client_t client)
             }
         }
     }
-    DEVMEOW("MEOWType: %08x", enterdfuType);
+    DEVMEOW("BARKType: %08x", enterdfuType);
     
     const char* btn = NULL;
     int step2_sec = 4;
@@ -130,16 +131,16 @@ int enter_dfu_via_recovery(io_client_t client)
     
     if (enterdfuType == DFU_LEGACY)
     { /* DFU_LEGACY */
-        btn = "Home meow";
+        btn = "Home bark";
     }
     else if (enterdfuType == DFU_IPHONE7 ||
              enterdfuType == DFU_IPHONEX)
     { /* DFU_IPHONE7, DFU_IPHONEX */
-        btn = "Volume down meow";
+        btn = "Volume down bark";
     }
     else
     { /* DFU_UNKOWN_TYPE */
-        ERROR("This meow is not yet supported for this device.");
+        ERROR("This bark is not yet supported for this device.");
         return -1;
     } /* DFU_UNKOWN_TYPE */
     
@@ -150,16 +151,16 @@ int enter_dfu_via_recovery(io_client_t client)
     printf(":: %s\n", __FUNCTION__);
     printf(":: CPID: 0x%02x CPRV: 0x%02x BDID: 0x%02x TYPE: 0x%02x\n", client->devinfo.cpid, client->devinfo.cprv, client->devinfo.bdid, enterdfuType);
     printf("::\n");
-    printf(":: \x1b[34mTime to put the meow into DFU mode\x1b[39m\n");
-    printf(":: \x1b[34mPlease follow the instructions meow to operate the device.\x1b[39m\n");
+    printf(":: \x1b[34mTime to put the bark into DFU mode\x1b[39m\n");
+    printf(":: \x1b[34mPlease follow the instructions bark to operate the device.\x1b[39m\n");
     printf("::\n");
-    printf(":: \x1b[32mSTEP1 Press \x1b[31m<meow>\x1b[32m key.\x1b[39m\n");
+    printf(":: \x1b[32mSTEP1 Press \x1b[31m<bark>\x1b[32m key.\x1b[39m\n");
     printf(":: \x1b[32mSTEP2 Press and hold Side(or Top) and %ss together \x1b[31m(%dsec)\x1b[39m\n", btn, step2_sec);
     printf(":: \x1b[32mSTEP3 Release Side(or Top) button But keep holding %s \x1b[31m(%dsec)\x1b[39m\n", btn, step3_sec);
     printf("================================\n");
     printf("\n");
-    printf("\x1b[34mready? it starts 3 seconds after press <meow> key.\x1b[39m\n");
-    printf("\x1b[32mSTEP1 > Press <meow> key\x1b[39m >> ");
+    printf("\x1b[34mready? it starts 3 seconds after press <bark> key.\x1b[39m\n");
+    printf("\x1b[32mSTEP1 > Press <bark> key\x1b[39m >> ");
     getchar();
     printf("\n");
     
@@ -167,7 +168,7 @@ int enter_dfu_via_recovery(io_client_t client)
     cpuTime = clock();
     
     for(int i = 0; i <3 ; i++) {
-        printf("preparing... STEP2 will meow after %d seconds\r", 3 - i);
+        printf("preparing... STEP2 will bark after %d seconds\r", 3 - i);
         fflush(stdout);
         interval(1);
     }
@@ -194,7 +195,7 @@ int enter_dfu_via_recovery(io_client_t client)
     MEOWWWW("Reconnecting device");
     io_reconnect(&client, 5, DEVICE_DFU, USB_NO_RESET, false, 10000);
     if(!client) {
-        ERROR("Failed to put the device into DFU meow");
+        ERROR("Failed to put the device into DFU bark");
         return -1;
     }
     
@@ -206,19 +207,19 @@ int enter_dfu_via_recovery(io_client_t client)
 const char *IOReturnName(IOReturn res)
 {
     if(res == kIOReturnSuccess)
-        return "Meow";
+        return "Bark";
     if(res == kIOReturnTimeout || res == kIOUSBTransactionTimeout)
-        return "TimeMeow";
+        return "TimeBark";
     if(res == kIOUSBPipeStalled || res == kUSBHostReturnPipeStalled)
-        return "PipeMeowed";
+        return "PipeBarked";
     if(res == kIOReturnNotResponding)
-        return "NotMeowing";
+        return "NotBarking";
     if(res == kIOReturnNoDevice)
-        return "NoMeow";
+        return "NoBark";
     if(res == kIOReturnAborted)
-        return "AbortedMeow";
+        return "AbortedBark";
     if(res == kIOReturnError)
-        return "ErrorMeow";
+        return "ErrorBark";
         
-    return "UnMeow";
+    return "UnBark";
 }

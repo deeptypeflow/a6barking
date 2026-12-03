@@ -1,6 +1,6 @@
 /*
  * a6meowing - main.c
- *
+ * Modified by deeptypeflow - changed all meow to bark
  * Copyright (c) 2021 - 2023 kok3shidoll
  *
  */
@@ -18,7 +18,7 @@
 io_client_t client;
 bool debug_enabled = false;
 
-int a6meowing(io_client_t *pclient, uint16_t flag);
+int a6barking(io_client_t *pclient, uint16_t flag);
 
 static void meow_list(void)
 {
@@ -30,32 +30,32 @@ static void meow_usage(char** argv)
 {
     printf("Usage: %s [option]\n", argv[0]);
     
-    printf("  -h, --help\t\t\t\x1b[36mmeow usage\x1b[39m\n");
-    printf("  -l, --list\t\t\t\x1b[36mmeow list of supported devices\x1b[39m\n");
-    printf("  -c, --cleandfu\t\t\x1b[36mmeow cleandfu\x1b[39m\n");
+    printf("  -h, --help\t\t\t\x1b[36mbark usage\x1b[39m\n");
+    printf("  -l, --list\t\t\t\x1b[36mbark list of supported devices\x1b[39m\n");
+    printf("  -c, --cleandfu\t\t\x1b[36mbark cleandfu\x1b[39m\n");
     printf("  -n, --no-handler\t\t\x1b[36mdon't install usb_0xA1_2 handler\x1b[39m\n");
-    printf("  -d, --debug\t\t\t\x1b[36menable meow log\x1b[39m\n");
+    printf("  -d, --debug\t\t\t\x1b[36menable bark log\x1b[39m\n");
     printf("\n");
 }
 
 int main(int argc, char** argv)
 {
-    
+    setvbuf(stdout, NULL, _IONBF, 0);
     bool useRecovery = false;
     bool noHandler = false;
 
     MEOW_NOFUNC("================================");
     MEOW_NOFUNC("::");
-    MEOW_NOFUNC(":: a6meowing v1.0.0 for linux");
+    MEOW_NOFUNC(":: a6barking v1 for andra1n");
     MEOW_NOFUNC("::");
-    MEOW_NOFUNC(":: (c) 2020-2023 kok3shidoll");
+    MEOW_NOFUNC(":: a6meowing (c) 2020-2023 kok3shidoll");
     MEOW_NOFUNC("::");
     MEOW_NOFUNC(":: BUILD_STYLE: %s", "RELEASE");
     MEOW_NOFUNC("::");
     MEOW_NOFUNC(":: ---- made by ----");
     MEOW_NOFUNC(":: kok3shidoll (meow)");
     MEOW_NOFUNC(":: ---- with changes by ----");
-    MEOW_NOFUNC(":: retr0id");
+    MEOW_NOFUNC(":: retr0id, LukeZGD, deeptypeflow");
     MEOW_NOFUNC(":: ---- thanks to ----");
     MEOW_NOFUNC(":: checkra1n");
     MEOW_NOFUNC("================================");
@@ -85,7 +85,7 @@ int main(int argc, char** argv)
                 
             case 'd':
                 debug_enabled = true;
-                DEVMEOW("Enabled meowing log");
+                DEVMEOW("Enabled barking log");
                 break;
                 
             case 'c':
@@ -108,12 +108,12 @@ int main(int argc, char** argv)
         }
     }
     
-    MEOWWWW("Waiting for DFU meow device");
+    MEOWWWW("Waiting for DFU bark device");
     while(get_device(DEVICE_DFU, true)) {
         sleep(1);
     }
     
-    MEOWWWW("Found DFU meow device");
+    MEOWWWW("Found DFU bark device");
     sleep(1);
     
     if(client->hasSerialStr == false) {
@@ -123,7 +123,7 @@ int main(int argc, char** argv)
     DEVMEOW("CPID: 0x%02x, CPRV:0x%02x ", client->devinfo.cpid, client->devinfo.cprv);
     
     if(client->hasSerialStr != true) {
-        ERROR("Serial number was not meow");
+        ERROR("Serial number was not bark");
         return -1;
     }
     
@@ -132,13 +132,13 @@ int main(int argc, char** argv)
         attempt++;
         MEOWWWW("Exploit attempt %d", attempt);
 
-        a6meowing(&client, noHandler ? remap_rom_to_sram : remap_rom_to_sram | use_usb_0xA1_2_handler);
+        a6barking(&client, noHandler ? remap_rom_to_sram : remap_rom_to_sram | use_usb_0xA1_2_handler);
 
         /* a6meowing() propagates the last reconnected handle back through
          * &client. get_device() will close it before opening a fresh one. */
         usleep(500000);
 
-        MEOWWWW("Waiting for DFU meow device");
+        MEOWWWW("Waiting for DFU bark device");
         while(get_device(DEVICE_DFU, true)) {
             sleep(1);
         }

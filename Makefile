@@ -6,11 +6,11 @@ CFLAGS		+= $(shell pkg-config --cflags libusb-1.0)
 
 LDFLAGS		= $(shell pkg-config --libs libusb-1.0)
 
-OBJ		= a6meowing
+OBJ		= a6barking
 
 SOURCE		= io/iousb.c common/common.c
 
-EXPLOIT		= a6meow.c
+EXPLOIT		= a6bark.c
 
 .PHONY: all clean shellcode
 
