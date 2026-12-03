@@ -1,25 +1,26 @@
-CC		= gcc
+CC    = clang
 
-CFLAGS		= -I./include -Wall
-CFLAGS		+= -O0
-CFLAGS		+= $(shell pkg-config --cflags libusb-1.0)
+CFLAGS    = -I./include -I$(PREFIX)/include/libusb-1.0 -Wall
+CFLAGS    += -O2
 
-LDFLAGS		= $(shell pkg-config --libs libusb-1.0)
+LDFLAGS    = $(PREFIX)/lib/libusb-1.0.a
 
-OBJ		= a6barking
+OBJ    = a6barking
 
-SOURCE		= io/iousb.c common/common.c
+SOURCE    = io/iousb.c common/common.c
 
-EXPLOIT		= a6bark.c
+EXPLOIT    = a6bark.c
 
-.PHONY: all clean shellcode
+.PHONY: all clean shellcode with-shellcode
 
-all: shellcode
+all:
 	$(CC) $(CFLAGS) $(SOURCE) main.c $(EXPLOIT) $(LDFLAGS) -o $(OBJ)
+	strip $(OBJ)
+
+with-shellcode: shellcode all
 
 shellcode:
 	@$(MAKE) -C shellcode
 
 clean:
-	$(MAKE) -C shellcode clean
 	-$(RM) $(OBJ)
