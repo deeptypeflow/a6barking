@@ -3,7 +3,7 @@ CC    = clang
 CFLAGS    = -I./include -I$(PREFIX)/include/libusb-1.0 -Wall
 CFLAGS    += -O2
 
-LDFLAGS    = $(PREFIX)/lib/libusb-1.0.a
+LDFLAGS    = $(PREFIX)/lib/libusb-1.0.a -Wl,--pack-dyn-relocs=none
 
 OBJ    = a6barking
 

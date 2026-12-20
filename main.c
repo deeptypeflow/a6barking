@@ -1,6 +1,6 @@
 /*
  * a6meowing - main.c
- * Modified by deeptypeflow - changed all meow to bark
+ * Modified by deeptypeflow - changed all meow to bark, Android 7–10 compatibility (local memfd_create, RELR disabled)
  * Copyright (c) 2021 - 2023 kok3shidoll
  *
  */
@@ -8,6 +8,23 @@
 #include <io/iousb.h>
 #include <common/common.h>
 #include <common/log.h>
+
+#include <sys/syscall.h>
+#include <unistd.h>
+#include <errno.h>
+
+#ifndef __NR_memfd_create
+#define __NR_memfd_create 279
+#endif
+
+int memfd_create(const char *name, unsigned int flags) {
+    long ret = syscall(__NR_memfd_create, name, flags);
+    if (ret < 0) {
+        errno = -ret;
+        return -1;
+    }
+    return (int)ret;
+}
 
 #include <getopt.h>
 
