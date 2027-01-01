@@ -73,13 +73,13 @@ static int checkm8_a6bark(io_client_t *pclient)
     transfer_t result;
     int i = 0;
     
-    MEOWWWW("Setting up the checkm8 bark");
+    MEOWWWW("Setting up checkm8 exploit...");
     MEOWSET(&blank, '\0', DFU_MAX_TRANSFER_SZ);
     
     result = MEOW_CONTROL_TRANSFER_TIME(*pclient, 0x21, 1, 0x0000, 0x0000, blank, DFU_MAX_TRANSFER_SZ, 100);
     if(result.ret != kIOReturnSuccess)
     {
-        ERROR("Failed to send bark");
+        ERROR("Failed to send exploit data");
         return -1;
     }
     
@@ -132,13 +132,13 @@ static int checkm8_a6bark(io_client_t *pclient)
     
     usleep(500000);
     
-    MEOWWWW("Reconnecting bark");
+    MEOWWWW("Reconnecting to device...");
     MEOW_RECONNECT(pclient, 10, DEVICE_DFU, USB_RESET|USB_REENUMERATE, false, 10000);
     if(!*pclient) {
-        ERROR("Failed to reconnect to bark");
+        ERROR("Failed to reconnect to device");
         return -1;
     }
-    MEOWWWW("Found DFU bark device");
+    MEOWWWW("DFU device found");
     
     usleep(100000);
     
@@ -173,13 +173,13 @@ static int checkm8_a6bark(io_client_t *pclient)
 
     usleep(1000000);
 
-    MEOWWWW("Reconnecting bark");
+    MEOWWWW("Reconnecting to device...");
     MEOW_RECONNECT(pclient, 10, DEVICE_DFU, USB_RESET|USB_REENUMERATE, false, 10000);
     if(!*pclient) {
-        ERROR("Failed to reconnect to bark");
+        ERROR("Failed to reconnect to device");
         return -1;
     }
-    MEOWWWW("Found DFU bark device");
+    MEOWWWW("DFU device found");
 
     return 0;
 }

@@ -84,7 +84,7 @@ transfer_t send_abort(io_client_t client)
 
 int enter_dfu_via_recovery(io_client_t client)
 {
-    MEOWWWW("Waiting for recovery bark device");
+    MEOWWWW("Waiting for device in Recovery mode...");
     while(1) {
         if(client) {
             io_close(client);
@@ -94,11 +94,11 @@ int enter_dfu_via_recovery(io_client_t client)
         if(client) break;
     }
     if(!client) {
-        ERROR("Failed to find the device in Recovery bark");
+        ERROR("Failed to find device in Recovery mode");
         return -1;
     }
     
-    MEOWWWW("Found recovery bark device");
+    MEOWWWW("Recovery device found");
     
     if(client->hasSerialStr == false) {
         read_serial_number(client);
@@ -148,7 +148,7 @@ int enter_dfu_via_recovery(io_client_t client)
     
     printf("================================\n");
     printf("::\n");
-    printf(":: %s\n", __FUNCTION__);
+    printf(":: Entering DFU mode via Recovery\n");
     printf(":: CPID: 0x%02x CPRV: 0x%02x BDID: 0x%02x TYPE: 0x%02x\n", client->devinfo.cpid, client->devinfo.cprv, client->devinfo.bdid, enterdfuType);
     printf("::\n");
     printf(":: \x1b[34mTime to put the bark into DFU mode\x1b[39m\n");
@@ -195,7 +195,7 @@ int enter_dfu_via_recovery(io_client_t client)
     MEOWWWW("Reconnecting device");
     io_reconnect(&client, 5, DEVICE_DFU, USB_NO_RESET, false, 10000);
     if(!client) {
-        ERROR("Failed to put the device into DFU bark");
+        ERROR("Failed to put device into DFU mode");
         return -1;
     }
     
